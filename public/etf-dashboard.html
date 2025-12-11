@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>ETF Dashboard – JH Dividend Hub</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="stylesheet" href="./assets/css/style.css" />
+  <!-- 차트 사용 시 -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="app">
+    <header class="app-header">
+      <a href="./index.html" class="back-link">← ETF 허브로 돌아가기</a>
+      <h1 id="dashboardTitle">ETF Dashboard</h1>
+      <p class="subtitle" id="dashboardSubtitle">
+        월배당·배당락일·수익률을 한 번에 확인하는 대시보드
+      </p>
+      <p class="last-updated" id="lastUpdated"></p>
+    </header>
+
+    <main class="dashboard">
+      <!-- 1. 가격 & 수익률 -->
+      <section class="section">
+        <h2>1. 가격 & 수익률</h2>
+        <div id="pricePanel" class="panel-grid"></div>
+        <canvas id="priceChart" class="chart"></canvas>
+      </section>
+
+      <!-- 2. 배당(분배금) 패널 -->
+      <section class="section">
+        <h2>2. 배당(분배금) 정보</h2>
+        <div id="dividendsPanel" class="panel-grid"></div>
+      </section>
+
+      <!-- 3. (옵션) 프리미엄/매크로/리츠 특화 섹션도 나중에 확장 -->
+      <section class="section">
+        <h2>3. 종합 코멘트</h2>
+        <div id="summaryPanel" class="summary-card">
+          데이터를 불러오는 중입니다...
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>© 2025 JH Dividend Hub – All rights reserved.</p>
+    </footer>
+  </div>
+
+  <script src="./assets/js/etf-dashboard.js"></script>
+</body>
+</html>

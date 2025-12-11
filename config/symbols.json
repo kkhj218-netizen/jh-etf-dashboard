@@ -1,0 +1,11 @@
+{
+  "symbols": [
+    { "symbol": "JEPQ", "type": "covered_call_monthly" },
+    { "symbol": "JEPI", "type": "covered_call_monthly" },
+    { "symbol": "QYLD", "type": "covered_call_monthly" },
+    { "symbol": "SCHD", "type": "dividend_etf" },
+    { "symbol": "SPYD", "type": "dividend_etf" },
+    { "symbol": "O", "type": "reit_monthly" },
+    { "symbol": "STAG", "type": "reit_monthly" }
+  ]
+}

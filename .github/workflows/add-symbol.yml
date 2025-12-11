@@ -1,0 +1,56 @@
+# .github/workflows/add-symbol.yml
+name: Add New Symbol
+
+on:
+  workflow_dispatch:
+    inputs:
+      symbol:
+        description: "추가할 티커 (예: O, JEPQ)"
+        required: true
+        type: string
+      type:
+        description: "종목 타입 (예: reit_monthly, covered_call_monthly)"
+        required: true
+        type: string
+
+jobs:
+  add-symbol-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          pip install -r requirements.txt
+
+      - name: Add symbol to config
+        run: |
+          python scripts/add_symbol.py \
+            --symbol "${{ github.event.inputs.symbol }}" \
+            --type "${{ github.event.inputs.type }}"
+
+      - name: Fetch prices
+        run: |
+          python scripts/fetch_prices.py
+
+      - name: Fetch dividends
+        run: |
+          python scripts/fetch_dividends.py
+
+      - name: Build dashboards
+        run: |
+          python scripts/build_dashboards.py
+
+      - name: Commit & push
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add config/symbols.json raw/ public/data/dashboards/
+          git commit -m "Add symbol ${{ github.event.inputs.symbol }}" || echo "No changes"
+          git push || echo "No changes to push"
